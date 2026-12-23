@@ -50,26 +50,17 @@ Videoda gösterilenler:
 
 ## Dosya Hiyerarşisi
 
-```
-Target-Tracking-Challenge/
-├── hedef-drone.jpeg                # Hedef drone modeli fotoğrafı
-├── hedef_hizalama/
-│   ├── targeting_system/           # Laptop tarafı (Python)
-│   │   ├── main.py                 # Ana döngü: kamera, tespit, hesaplama, UART
-│   │   ├── requirements.txt        # Python bağımlılıkları
-│   │   └── ...
-│   ├── dashboard/                  # Arayüz
-│   │   └── ...                     # Canlı görüntü, durum, E-stop butonu
-│   ├── mcu/                        # Arduino UNO yazılımı
-│   │   └── motor_kontrol/
-│   │       └── motor_kontrol.ino   # STEP/DIR sürüşü, arama modu, E-stop
-│   └── yolo/
-│       ├── dataset/
-│       │   └── README.md           # Veri seti bağlantıları ve sürüm bilgisi
-│       ├── best.pt                 # Eğitilmiş YOLO modeli
-│       └── results/                # Eğitim sonuçları (grafikler, metrikler)
-└── README.md
-```
+| Bileşen | Belge |
+| --- | --- |
+| Arayüz | [Dashboard](hedef_hizalama/dashboard/README.md) |
+| Mikrodenetleyici | [MCU](hedef_hizalama/mcu/README.md) |
+| Görüntü işleme | [Python modülü](hedef_hizalama/targeting_system/README.md) |
+| Model belgeleri | [YOLO](hedef_hizalama/yolo/README.md) |
+| Veri kaynakları | [Veri setleri](hedef_hizalama/yolo/dataset/README.md) |
+
+Model ağırlıkları ve veri setlerinin kendisi bu sürüme dahil değildir.
+
+
 
 | Klasör | Görevi |
 |---|---|
@@ -104,13 +95,13 @@ Target-Tracking-Challenge/
 ### 1. Repoyu klonla
 
 ```bash
-git clone <repo-url>
-cd Target-Tracking-Challenge
+git clone https://github.com/canseker812-ops/autonomous-drone-tracker.git
+cd autonomous-drone-tracker
 ```
 
 ### 2. Arduino yazılımını yükle
 
-1. Arduino IDE'yi aç, `hedef_hizalama/mcu/motor_kontrol/motor_kontrol.ino` dosyasını aç.
+1. Arduino IDE'yi aç, `hedef_hizalama/mcu/mcu.ino` dosyasını aç.
 2. Kart olarak **Arduino UNO**, doğru **COM portunu** seç.
 3. **Yükle**'ye bas.
 4. Yükleme bittikten sonra Serial Monitor'ü **kapat** (portu başka program kullanamaz).
@@ -185,7 +176,7 @@ Hedef görüldüğü anda arama bırakılır ve takip başlar. Hız değişimler
 
 ## Ayar ve Kalibrasyon
 
-`motor_kontrol.ino` başındaki parametreler:
+`mcu.ino` başındaki parametreler:
 
 | Parametre | Açıklama | Varsayılan |
 |---|---|---|
